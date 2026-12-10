@@ -4,10 +4,9 @@ Quickstart Demo: Transcribe Indonesian-Javanese Code-Switched Speech
 Evaluates speech audio using the fine-tuned Whisper model + Repetition Safeguard.
 
 Usage:
-    python demo.py
-    python demo.py --audio samples/sample_codeswitch.mp3
-    python demo.py --audio samples/sample_indonesian.mp3
-    python demo.py --all-samples
+    python demo.py --audio /path/to/authorized/audio.wav
+    python demo.py --audio /path/to/authorized/audio.wav \
+        --model final_9h_attack/models/selected_large
 """
 
 import sys
@@ -27,23 +26,16 @@ from overnight_attack.evidence import score
 
 
 def get_default_model_path() -> Path:
-    candidates = [
-        ROOT / "final_9h_attack" / "models" / "selected_large",
-        ROOT / "final_9h_attack" / "models" / "final_soup_0.75",
-        ROOT / "models" / "selected_large",
-    ]
-    for c in candidates:
-        if c.exists() and (c / "config.json").exists():
-            return c
-    return candidates[0]
+    return ROOT / "final_9h_attack" / "models" / "selected_large"
 
 
 def load_whisper_engine(model_dir: Path) -> Whisper | None:
     if not model_dir.exists():
         print(f"\n❌ Model weights not found at: {model_dir}")
-        print("💡 To use this demo, please ensure the fine-tuned model weights are placed in:")
+        print("This repository does not download or include the private adapted weights.")
+        print("Restore permitted model assets locally, or pass another compatible --model path:")
         print(f"   {model_dir}")
-        print("   See MODEL_ARTIFACTS.md or scripts/download_weights.py for details.\n")
+        print("See MODEL_ARTIFACTS.md and the upstream model notices for availability and license details.\n")
         return None
 
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
@@ -111,14 +103,17 @@ def run_transcription(audio_path: Path, model_dir: Path, reference_text: str | N
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Quickstart demo for Indonesian-Javanese Code-Switched ASR.")
-    parser.add_argument("--audio", type=Path, default=None, help="Path to audio file (mp3/wav)")
+    parser = argparse.ArgumentParser(description="Local Whisper Large-v3 anchor demo for Indonesian-Javanese ASR.")
+    parser.add_argument("--audio", type=Path, default=None, help="Path to audio file supplied by the user (mp3/wav)")
     parser.add_argument("--reference", type=str, default=None, help="Optional ground truth reference text")
     parser.add_argument("--model", type=Path, default=None, help="Path to fine-tuned model directory")
-    parser.add_argument("--all-samples", action="store_true", help="Run on all bundled samples in samples/manifest.tsv")
+    parser.add_argument("--all-samples", action="store_true", help="Run on a locally available samples/manifest.tsv")
 
     args = parser.parse_args()
     model_dir = args.model if args.model else get_default_model_path()
+
+    if args.all_samples and args.audio:
+        parser.error("Use either --audio or --all-samples, not both")
 
     if args.all_samples:
         manifest_path = ROOT / "samples" / "manifest.tsv"
@@ -135,19 +130,10 @@ def main():
             run_transcription(audio_path, model_dir, reference_text=row.get("text"), engine=engine)
         return 0
 
-    if args.audio:
-        run_transcription(args.audio, model_dir, reference_text=args.reference)
-    else:
-        # Default to the first sample clip
-        default_audio = ROOT / "samples" / "sample_codeswitch.mp3"
-        default_ref = (
-            "Cuma disini aku mau cerita dua pengalamanku makan soto yang paling berkesan selama ini. "
-            "Jadi, rasanya juga menurutku paling enak, dua pengalaman itu. Yang pertama itu, pas aku SMA. "
-            "Jadi, di SMA, aku dapat pelajaran masak pas kelas tiga. Itu ya, sekelas gitu ya, "
-            "kami gantian masak secara berkelompok."
-        )
-        print("💡 No audio path specified. Running on default bundled code-switched sample clip.")
-        run_transcription(default_audio, model_dir, reference_text=default_ref)
+    if not args.audio:
+        parser.error("Provide --audio with a local audio path, or use --all-samples when local sample data is available")
+
+    run_transcription(args.audio, model_dir, reference_text=args.reference)
 
     return 0
 

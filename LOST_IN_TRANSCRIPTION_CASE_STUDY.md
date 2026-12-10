@@ -70,7 +70,7 @@ The user identifies [the supplied CUDA log](docs/case_study/submitted_cuda_log.t
 - `runtime/fusion.py`, with no Large-v3 residual-loader module;
 - a successful CUDA execution and `submission.csv` creation.
 
-The local [conservative archive](artifacts/FINAL_SUBMISSION_CONSERVATIVE.zip) has exactly that entry count and uncompressed size. Its two Whisper configurations each have **four decoder layers**, identifying them as Turbo checkpoints. The later Large-v3 package has 61 entries, a `models/large/` directory, a 32-layer Whisper decoder, and an explicit LoRA-residual runtime.
+The historical conservative archive was recorded with that entry count and uncompressed size. Its two Whisper configurations each have **four decoder layers**, identifying them as Turbo checkpoints. The later Large-v3 package had 61 entries, a `models/large/` directory, a 32-layer Whisper decoder, and an explicit LoRA-residual runtime. The named archives are missing from the audited workspace; see the availability table in Section 15.
 
 This is strong artifact-level evidence that the supplied final log belongs to the conservative Turbo/MERaLiON system. The log does not contain the uploaded ZIP's SHA256, so the match is not represented as cryptographic proof of upload identity. There is no supplied leaderboard result attributable to the later Large-v3 archive.
 
@@ -104,7 +104,7 @@ The log provided here eventually confirms CUDA completion for the conservative s
 
 ### 3.1 Audited datasets
 
-The authoritative preparation counts below come from [the v2 manifest](processed/v2/manifest.json), rather than from older planning notes.
+The authoritative preparation counts below were checked against the local `processed/v2/manifest.json`, rather than older planning notes. That generated manifest is ignored by Git and unavailable in a fresh clone.
 
 | Dataset/artifact | Audited size | Purpose |
 |---|---:|---|
@@ -547,22 +547,11 @@ The final conservative comparison reused the 162 session-disjoint Jember clips. 
 
 The selected system showed no Jember collapse. C's microscopic Jember advantage did not justify its worse OOF folds and added confidence machinery. Jember was used to detect generalization problems, not treated as the competition target.
 
-## 12. Error examples
+## 12. Error analysis evidence
 
-These excerpts are recovered from saved labelled OOF predictions, not from hidden test transcripts. References appear only for retrospective analysis. They were not available to the inference-time correction rule.
+Saved labelled OOF predictions contain both beneficial and harmful accepted substitutions. The underlying clip-level references and hypotheses are restricted local evidence and are not reproduced in this public case study. The examples were retrospective analyses; references were unavailable to the inference-time correction rule.
 
-| Example | Reference excerpt | Full Turbo anchor | Conservative fused result | Interpretation |
-|---|---|---|---|---|
-| Fold A, useful spelling correction | `beberapa kali pengen` | `beberapa kali pengin,` | `beberapa kali pengen,` | Supported correction restores the reference spelling |
-| Fold B, useful word correction | `udah kayak apa sih` | `udah layak, apa sih,` | `udah kayak apa sih,` | A short aligned replacement fixes a wrong word |
-| Fold A, damaging correction | `Nah, nggak seperti` | `Nah, nggak seperti` | `Nah, gak seperti` | Two models can agree on a colloquial variant that is wrong for this reference |
-| Fold B, damaging correction | `gitu loh tau gak tau` | `gitu lho. Tau gak tau` | `gitu lho. Aku gak tau` | Plausible supporter agreement can replace a correct anchor word |
-
-For the first Fold A clip, whole-clip WER decreased from **0.187500 to 0.145833**; the shown spelling change was one of its accepted corrections. For the damaging Fold A example, WER increased from **0.217391 to 0.239130**. The damaging B example increased from **0.372549 to 0.392157**.
-
-These cases explain why agreement is useful but imperfect. `gak` and `nggak` are not interchangeable to a literal word scorer in every reference. Both folds contain correctable errors and agreement-induced damage. An aggregate gain must therefore be assessed alongside edit aggressiveness and the range of held-out conversations.
-
-The exact four source clip identities and measurements are retained in [the error-example evidence](docs/case_study/error_examples.json); the public narrative uses short excerpts rather than publishing a full reference corpus.
+The aggregate comparison shows that consensus can correct some anchor errors while introducing others. This motivates reporting edit precision, coverage, harmful-correction rate, and the number of held-out conversations alongside aggregate WER. The local evidence cache is not part of a fresh clone, and no transcript excerpt or per-clip measurement is published here.
 
 ## 13. Large-v3 follow-on research
 
@@ -574,7 +563,7 @@ The experiment used **`openai/whisper-large-v3`**, not Turbo. It first passed a 
 
 The public checkpoint was pinned to revision `06f233fe06e710322aca913c1bc4249a0d71fce1`, cached once and hashed. The full final run used all 372 labelled competition clips plus 1,309 Jember train chunks, with **2,797 weighted microbatches and 175 optimizer updates**. The unattended cutoff retained a partial state at batch 2,676, and the remaining 121 batches later resumed successfully.
 
-The earlier two-epoch Ratio-4 Turbo branch was not completed. It was stopped at **batch 218/2,797** with optimizer/scheduler state, RNG/sampler state and pending accumulated gradients preserved. It has no completed new OOF or leaderboard result.
+The earlier two-epoch Ratio-4 Turbo branch was not completed. Historical `phase4_stronger_anchor/RESUME.md` records an interruption at **batch 218/2,797** and describes optimizer/scheduler state, RNG/sampler state and accumulated gradients as preserved at that time. The referenced run/checkpoint directory is absent in the current workspace, so it cannot be resumed from the available files. It has no completed new OOF or leaderboard result.
 
 ### 13.2 Half/full checkpoint and delta-soup comparison
 
@@ -688,7 +677,7 @@ This fixes a concrete legacy truncation risk. It does not claim that every long 
 | Actual full competition CUDA completion | **Confirmed by supplied log** | No supplied full-run log |
 | Leaderboard attribution | **0.2712 / reported final 0.2743** | Not established |
 
-The later Large-v3 package passed exact residual-loader equivalence and a recorded-loop replay through the archived entrypoint. That replay is an integration test with ASR outputs substituted at the model boundary, not a new accuracy measurement. Its projected **60–100 minute A100 runtime** was an estimate from local benchmarks and the old measured run; it remains unmeasured on A100.
+Historical logs report that the later Large-v3 package passed residual-loader equivalence and a recorded-loop replay through its archived entrypoint. That replay was an integration test with ASR outputs substituted at the model boundary, not a new accuracy measurement. The named package archive is not present in the current workspace, so this is a historical validation record. Its projected **60–100 minute A100 runtime** was an estimate, not measured on A100.
 
 ### 14.5 Licenses and assets
 
@@ -710,26 +699,26 @@ Ordinary Git tracked source, recipes, reports, tests and notices. Multi-gigabyte
 | [phase2_meralion/](phase2_meralion/README.md) | Decoder LoRA, frozen feature cache, recovery and merge evidence |
 | [phase3_protected_fusion/](phase3_protected_fusion/README.md) | Protected fusion, tests, configs and archive builders |
 | [FINAL_CONSERVATIVE_REPORT.md](phase3_protected_fusion/FINAL_CONSERVATIVE_REPORT.md) | Submitted-system metrics and conservative selection evidence |
-| [FINAL_SUBMISSION_CONSERVATIVE.zip](artifacts/FINAL_SUBMISSION_CONSERVATIVE.zip) | Local archive matching supplied final-log inventory |
+| `artifacts/FINAL_SUBMISSION_CONSERVATIVE.zip` | **Missing from current workspace**; historical inventory only |
 | [overnight_attack/OVERNIGHT_REPORT.md](overnight_attack/OVERNIGHT_REPORT.md) | Large-v3 training and saved half/full checkpoints |
 | [FINAL_9H_REPORT.md](FINAL_9H_REPORT.md) | Follow-on soup, decoding, fusion, gate, OOD and packaging results |
-| [FINAL_MAX_WER_REDUCTION_SUBMISSION.zip](artifacts/FINAL_MAX_WER_REDUCTION_SUBMISSION.zip) | Later locally validated Large-v3 consensus package; no supplied leaderboard attribution |
-| [FINAL_LARGEV3_STANDALONE_BACKUP.zip](artifacts/FINAL_LARGEV3_STANDALONE_BACKUP.zip) | Later standalone Large-v3 backup |
-| [phase4_stronger_anchor/RESUME.md](phase4_stronger_anchor/RESUME.md) | Stopped Ratio-4 Turbo resume instructions |
+| `artifacts/FINAL_MAX_WER_REDUCTION_SUBMISSION.zip` | **Missing from current workspace**; historical checksum sidecar only, no leaderboard attribution |
+| `artifacts/FINAL_LARGEV3_STANDALONE_BACKUP.zip` | **Missing from current workspace**; historical checksum sidecar only |
+| [phase4_stronger_anchor/RESUME.md](phase4_stronger_anchor/RESUME.md) | Historical Ratio-4 interruption record; checkpoint is absent |
 
-The conservative archive is **13,122,558,624 bytes**, approximately 13.12 GB, with SHA256:
+Historical inventory records the conservative archive as **13,122,558,624 bytes** with SHA256 below; the file is not available in the current workspace:
 
 ```text
 6001974161873a9d1cd1313cd15960aa319717f0b9d98226f9aeb11f4cbad838
 ```
 
-The later Large-v3 consensus archive is **13,089,612,505 bytes**, with SHA256:
+Historical sidecar records the later Large-v3 consensus archive as **13,089,612,505 bytes** with SHA256 below; the named file is missing, and recovered orphan ZIPs do not match this hash:
 
 ```text
 93f3d6e026057830d2be8e1438dfa26425088392d62b426670bc88549e538ed8
 ```
 
-The standalone Large-v3 backup is **3,203,958,580 bytes**, with SHA256:
+Historical sidecar records the standalone Large-v3 backup as **3,203,958,580 bytes** with SHA256 below; the named file is missing:
 
 ```text
 b7c2929ecfe3add896269f4f58753ad1bbc63d402b63db1ae47cee380a8ed97c
@@ -752,9 +741,8 @@ The following commands document existing interfaces. They were not used here to 
 ./venv/bin/python -m unittest discover -s tests -p 'test_*.py'
 ./venv/bin/python -m unittest discover -s phase3_protected_fusion/tests -p 'test_*.py'
 
-# Check the immutable conservative ZIP and hash.
-unzip -tq artifacts/FINAL_SUBMISSION_CONSERVATIVE.zip
-shasum -a 256 artifacts/FINAL_SUBMISSION_CONSERVATIVE.zip
+# Confirm whether the separately preserved historical ZIP is available.
+ls artifacts/FINAL_SUBMISSION_CONSERVATIVE.zip  # currently absent in the audited workspace
 ```
 
 For an already extracted conservative archive, the entrypoint supports local path overrides:
@@ -769,16 +757,14 @@ Official-runtime reproduction requires the matching Docker image and dependencie
 
 ### 15.3 Resumable state and preservation
 
-The stopped Ratio-4 Turbo checkpoint is:
+The historical Ratio-4 resume record points to:
 
 ```text
 phase4_stronger_anchor/runs/final_indonesian_x4_two_epochs/
   interrupted_epoch_1_batch_000218/
 ```
 
-It preserves **13 optimizer updates**, **10 accumulated microbatches**, **464 gradient tensors**, optimizer/scheduler state, sampler indices and RNG state. Resume starts at batch 219. Earlier ratio-3 runs without optimizer/scheduler state can only support a weights-only warm start, not an exact continuation.
-
-Large-v3 half/full runs retain adapters, prediction caches and resumable state. Preservation checks in the late package task verified five prior ZIPs and 627 overnight files unchanged. This documentation task only reads existing research artifacts and adds the case study and its supporting evidence.
+`RESUME.md` describes **13 optimizer updates**, **10 accumulated microbatches**, **464 gradient tensors**, optimizer/scheduler state, sampler indices and RNG state. The directory is absent in the audited workspace; these counts describe a historical preservation record, not currently available files. Large-v3 logs and cached predictions remain, but `overnight_attack/runs/` and the historical optimizer/training-state files are absent. Named large ZIP archives referenced by sidecars are also missing. This case study's past preservation checks record their run-time result only; they do not establish present availability.
 
 ## 16. Limitations and interpretation
 
@@ -852,7 +838,7 @@ The reconstruction reviewed project notes and locally available project discussi
 | Build final submission ZIP | Anchor swap, conservative variants and selected archive |
 | Train Ratio-4 Whisper anchor | Interrupted state, Large-v3 follow-on work and final-result documentation request |
 
-Primary local experiment records include [the v2 manifest](processed/v2/manifest.json), [Phase 1 report](phase1_whisper_anchor/PHASE1_REPORT.md), [Phase 2 report](phase2_meralion/PHASE2_REPORT.md), [Phase 3 report](phase3_protected_fusion/PHASE3_REPORT.md), [conservative selection report](phase3_protected_fusion/FINAL_CONSERVATIVE_REPORT.md), [overnight report](overnight_attack/OVERNIGHT_REPORT.md), and [nine-hour report](FINAL_9H_REPORT.md). Their source hashes and the archive/log inventory comparison are recorded in [the evidence manifest](docs/case_study/evidence_manifest.json).
+Primary local experiment records include the ignored `processed/v2/manifest.json` (not distributed in a fresh clone), [Phase 1 report](phase1_whisper_anchor/PHASE1_REPORT.md), [Phase 2 report](phase2_meralion/PHASE2_REPORT.md), [Phase 3 report](phase3_protected_fusion/PHASE3_REPORT.md), [conservative selection report](phase3_protected_fusion/FINAL_CONSERVATIVE_REPORT.md), [overnight report](overnight_attack/OVERNIGHT_REPORT.md), and [nine-hour report](FINAL_9H_REPORT.md). Their source hashes and the archive/log inventory comparison are recorded in [the evidence manifest](docs/case_study/evidence_manifest.json).
 
 The user's [original screenshot](docs/case_study/leaderboard_progression.png) supplies the exact two-column submission progression. The [copied final CUDA log](docs/case_study/submitted_cuda_log.txt) supplies runtime/completion evidence. The [cached experiment inventory](docs/case_study/cached_experiment_inventory.csv) records 88 retained prediction tables, their evaluated coverage, official-compatible WER and hashes. No ASR predictions were regenerated while writing this report.
 

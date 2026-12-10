@@ -1,10 +1,12 @@
+> **Current availability audit (2026-12-10): archived historical experiment.** The Ratio-4 run was interrupted at batch 218/2797. Its reported resume checkpoint directory is absent in the current checkout, so exact continuation is unavailable. This README records the intended experiment and historical tooling, not a present run state.
+
 # Stronger Whisper anchor experiment
 
 Requested October 2, 2026: train final Indonesian Ratio-4 Whisper Turbo LoRA
 on all 372 competition clips and 1,309 Jember chunks for up to two epochs,
 evaluate non-leaky checkpoints and decode modes, and rebuild protected fusion.
 
-The existing models and ZIPs remain intact. `train.py` reuses Phase 1 audio,
+Historical notes described the then-existing models and ZIPs. The current workspace audit found the referenced run/checkpoint and named ZIP assets absent. `train.py` reuses Phase 1 audio,
 augmentation, target text, broad LoRA modules, FP32 MPS, gradient checkpointing,
 and optimizer settings. The linear warmup/decay schedule spans two epochs.
 Half saves occur at the next optimizer boundary: the all-data run has 2,797

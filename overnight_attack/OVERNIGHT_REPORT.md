@@ -1,3 +1,5 @@
+> **Current availability audit (2026-12-10): historical evidence only.** Training logs, evaluation outputs and aggregate results remain locally, but `overnight_attack/runs/`, optimizer/training-state files, and the named archive files are absent. A historical “preserved” statement below describes the run-time state when that report was written, not current file availability. Selected Large-v3 weights are at `final_9h_attack/models/selected_large/`; Turbo/MERaLiON supporter weights are not present.
+
 # Overnight report
 
 Completed Large-v3 two-fold training/validation and final all-data 0.5/1.0 checkpoints. No submission ZIP was built.
@@ -25,10 +27,10 @@ Complete: all 372 competition clips +1309 Jember chunks, 2797 weighted microbatc
 Standalone model: `overnight_attack/models/final_large_v3_full`.
 Merge verified on CPU FP32: max logit difference 0.00002766, identical sample token IDs. Frozen BF16 training-base values preserved before FP32 merging. A100 runtime remains unmeasured.
 Final all-data Jember WER: 0.265660 on 162 session-disjoint clips. This OOD regression needs attention before final system selection.
-Resume instructions: [RESUME.md](<overnight_attack/RESUME.md>).
+Resume instructions: [RESUME.md](RESUME.md).
 
 ## RATIO-4 FINAL
-Fallback not needed. Original Turbo partial checkpoint at epoch1/batch218 is preserved; its resume guide is `phase4_stronger_anchor/RESUME.md`.
+Fallback not needed at run time. The historical Turbo partial checkpoint is absent from the audited workspace; its old run record is `phase4_stronger_anchor/RESUME.md`.
 
 ## MODEL SOUP
 Not tested; the window went to the successful capacity branch and final training. Compatible delta-soup code and equivalence/precision guards are saved.
@@ -45,4 +47,4 @@ Whisper Large-v3, Indonesian Ratio-4, full encoder/decoder r16 LoRA, epoch1_full
 ## NEXT ACTION
 Validate one fixed protected Large-v3 + Turbo R3-full + MERaLiON system against the current conservative fusion on both cached OOF folds and Jember.
 
-All adapters, resumable states, prediction caches, audit results, logs and code are retained. SHA-256 inventory: `SHA256SUMS.txt`. Existing working ZIPs and final checkpoints are preserved.
+Historical preservation checks and hashes are recorded in `SHA256SUMS.txt` and the run logs. In the audited workspace, prediction caches, aggregate results, logs and code remain, but the historical optimizer states, run directories and named ZIP archives are unavailable. The current availability statement above takes precedence for present-day reproducibility.

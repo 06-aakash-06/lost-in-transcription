@@ -1,3 +1,5 @@
+> **Current availability audit (2026-12-10): historical candidate report.** The archive path and model files referenced below are absent in the current workspace. Its CRC, SHA and smoke-check statements record the earlier candidate archive validation only.
+
 # Final conservative submission
 
 Selected: Variant B. Exact MERaLiON and R3-half agreement, strict word-count-preserving substitutions of up to three words, at least one unchanged word on both sides. Existing catastrophic repetition rescue remains enabled.
@@ -49,4 +51,4 @@ SHA256: `6001974161873a9d1cd1313cd15960aa319717f0b9d98226f9aeb11f4cbad838`
 
 Smoke PASS: exact extracted ZIP, two separate inference runs with byte-identical CSV output, network blocked, all HF caches empty, one normal clip and one 37.6535s clip, final eight words of long clip retained, correct schema/order/quoting, no NaNs or empty transcripts. Both runs used MPS; CUDA-first selection is unit-tested, but no CUDA container was executed locally. All 14 unit tests passed. ZIP CRC and SHA256 verified.
 
-READY TO SUBMIT: YES
+Historical archive validation: PASS at the time of the candidate run; current package availability: MISSING

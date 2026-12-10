@@ -75,8 +75,11 @@ Phase 1 ZIP SHA256 before and after:
 
 ## Remaining deployment gate
 
-Official offline CUDA/Python 3.12 Docker execution is unavailable: this Mac has no NVIDIA GPU or running Docker daemon. Local smoke uses Python 3.14.7; official runtime Transformers 4.57.6 matches local. Existing MERaLiON tokenizer conventions were preserved, as validated in Phase 2. All required weights/assets are bundled.
+At the time of the candidate validation, official offline CUDA/Python 3.12 Docker execution was unavailable: the Mac had no NVIDIA GPU or running Docker daemon. Local smoke used Python 3.14.7; official runtime Transformers 4.57.6 matched local. Existing MERaLiON tokenizer conventions were preserved, as validated in Phase 2. That tested ZIP contained its required weights/assets; those files are not present in the current workspace.
 
 ## Submission recommendation
 
 **Submission #2: Candidate B**, the deployable system with the best measured aggregate and both-fold improvement. **Submission #3: reserve Candidate A** until Candidate B's hidden score/runtime is known. Do not spend the last submission automatically. Preserve Submission #1 and its ZIP.
+
+
+> **Current availability audit (2026-12-10):** the validations and “bundled” asset statements in this historical Phase 3 report describe then-existing candidate ZIPs. The named ZIP files and `phase3_protected_fusion/models/` are absent in the current workspace; do not interpret the historical result as current package availability.

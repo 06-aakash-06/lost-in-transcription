@@ -1,3 +1,5 @@
+> **Historical archive provenance, not current asset availability.** The model table below documents the legacy offline ensemble package. Its listed model files are not tracked or present in the current public checkout; named old packages are not in the audited `artifacts/` directory. A fresh clone cannot run this ensemble without separately restored, permitted assets.
+
 # Bundled model and runtime provenance
 
 This archive is an offline inference submission. It does not send competition
