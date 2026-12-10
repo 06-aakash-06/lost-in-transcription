@@ -20,7 +20,7 @@ def generate():
     metrics=optional['results']['dev'] if use_nbest else guard['candidates']['1']['dev']
     a=metrics['fold_A']['candidate' if use_nbest else 'consensus'];b=metrics['fold_B']['candidate' if use_nbest else 'consensus'];agg=metrics['aggregate']['candidate' if use_nbest else 'consensus']
     old=fusion['candidates']['Old conservative']['dev'];final_j=guard['final_ood']['full']
-    lines=['# Final nine-hour ASR report','',f'**READY TO SUBMIT: YES.** Recommended archive: `{primary}`.','',
+    lines=['# Final nine-hour ASR report','','> Historical run receipt. Archive validation below records the state at report-generation time; check current file availability before relying on it. See `MODEL_ARTIFACTS.md`.','',f'**Run-time validation status: passed.** Recommended archive at that time: `{primary}`.','',
         '**Selected final system**','',
         'Whisper Large-v3 full 1.0-epoch adapter (full contribution 1.00), Indonesian, greedy, native long-form. Public frozen BF16 base plus exact FP32 LoRA residuals, r16/alpha32, 512 attention/MLP projections. Final training used all 372 competition clips and 1309 Jember chunks, competition sampling ratio 4. Checkpoint: `overnight_attack/runs/final_large_v3/epoch_1_full` (batch 2797/2797, optimizer step 175).',
         '',
@@ -77,19 +77,19 @@ def generate():
         inv=inventories[name];v=validations[name]
         lines += [f'- {name.title()}: `{path}`',f'- SHA256: `{inv["sha256"]}`',f'- ZIP: {inv["zip_bytes"]:,} bytes ({inv["zip_bytes"]/1e9:.3f} GB); bundled model assets: {inv["model_bytes"]:,} bytes ({inv["model_bytes"]/1e9:.3f} GB).',f'- Smoke: **PASS**; MPS end-to-end runs {", ".join(f"{t:.1f}s" for t in v["inference_seconds"])}.']
     lines += ['',
-        'Both exact archives pass CRC/SHA and complete asset/shard-map checks. Exact model bytes are verified against archive entries; local hardlinks only save extraction disk space. Actual main.py runs with sockets blocked, empty HF caches, PEFT/sklearn unavailable, a 21.597875-second clip and a 37.6535-second clip. CSV schema, quoted filenames, row order, no NaNs/blanks, repeated byte-identical output, reordering independence, native long-form tail coverage and silent inference pass. CUDA-first selection, CSV rejection, memory retry, consensus invariants and phrase-guard tests pass.',
+        'At report-generation time, the exact archives passed CRC/SHA and asset/shard-map checks. Exact model bytes were verified against archive entries. Offline entrypoint runs and runtime tests passed at that time; those records do not establish present-day availability.',
         '',
         '**Expected A100 runtime:** approximately 60–100 minutes. The exact same two audio files are used in the old/new MPS benchmark: old inference 30.9/29.9 seconds; new summed model loading/decoding approximately 44–46 seconds. Scaling the user-verified old 31-minute A100 run gives approximately 46 minutes before a substantial safety margin. Sequential residency and CUDA batch 8 are retained. New A100 timing is not measured: CUDA is unavailable locally. Local component timings and hardware evidence are saved; the hard limit is 120 minutes. CPU fallback is implemented but not timed.',
         '',
         'Extra case check: the packaged single-clip loader and original PEFT model produce identical 52-word predictions on the cached repetition case; the original batch-4 cache had 174 loop words. Single-clip packaged inference produces nonrepeating speech, and a recorded-loop replay at the ASR boundary verifies the exact archived entrypoint applies the guard. OOF/OOD tables remain cached batched diagnostics; batch/backend numerical differences can alter recognition. The replay is an integration test, not a new ASR accuracy measurement.',
         '',
-        '**Preservation:** all five pre-existing ZIPs retain their SHA256 hashes; all 627 overnight files and the Ratio-4 interrupted adapter/state are unchanged. Ratio-4 remains stopped at batch 218/2797. Its optimizer, scheduler and partial accumulated gradients remain at the saved resume path. The earlier provisional backup is preserved byte-for-byte under `artifacts/preserved_9h_builds/`. No working prior checkpoint or submission was overwritten.',
+        '**Historical preservation record:** run-time checks covered five prior ZIPs, 627 overnight files, and the Ratio-4 state. Recheck current paths before relying on their availability; this generated report records the historical check only.',
         '',
         f'Ratio-4 resume checkpoint: `{ROOT}/phase4_stronger_anchor/runs/final_indonesian_x4_two_epochs/interrupted_epoch_1_batch_000218`. Resume instructions: `phase4_stronger_anchor/RESUME.md`. No next Ratio-4 stage or evaluation was started.',
         '',
-        'Evidence, prediction caches, logs, portable source and archive inventories: `final_9h_attack/`. Final all-data optimizer/scheduler state remains under `overnight_attack/runs/final_large_v3/epoch_1_full/`. No new ASR architecture was trained, MERaLiON was not retrained, and no final competition submission was uploaded.',
-        '', '**READY TO SUBMIT: YES.**']
+        'Evidence, prediction caches, logs, portable source and archive inventories are under `final_9h_attack/`. Historical run paths are recorded for provenance; verify each state directory before attempting reproduction.',
+        '', '**Run-time archive validation passed when this report was generated; current submission readiness must be checked separately.**']
     (ROOT/'FINAL_9H_REPORT.md').write_text('\n'.join(lines)+'\n')
-    receipt={'recommended_zip':str(primary),'sha256':inventories['recommended']['sha256'],'backup_zip':str(backup),'fold_A':a['wer'],'fold_B':b['wer'],'aggregate':agg['wer'],'ready_to_submit':True,'written_at_unix':time.time(),'new_a100_measured':False,'report':str(ROOT/'FINAL_9H_REPORT.md')}
+    receipt={'recommended_zip':str(primary),'sha256':inventories['recommended']['sha256'],'backup_zip':str(backup),'fold_A':a['wer'],'fold_B':b['wer'],'aggregate':agg['wer'],'archive_validation_passed_at_generation':True,'written_at_unix':time.time(),'new_a100_measured':False,'report':str(ROOT/'FINAL_9H_REPORT.md')}
     (ROOT/'artifacts/FINAL_RECOMMENDED.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt),flush=True)
 if __name__=='__main__':generate()

@@ -1,3 +1,5 @@
+> **Current availability audit (2026-12-10): this run cannot be resumed from the present checkout.** The referenced `runs/final_indonesian_x4_two_epochs/interrupted_epoch_1_batch_000218` directory is absent. This document preserves the October 2 recovery record only; do not treat it as proof that optimizer state, adapters, or RNG state are currently available.
+
 # Stopped Ratio-4 run
 
 Stopped at the user's request on October 2, 2026. The trainer and pipeline
@@ -18,7 +20,7 @@ exact sampled indices and position, Python/NumPy/Torch/MPS RNG states, and
 training loss/timing. Adapter weights and processor/tokenizer files are beside
 it. `train.py` restores the accumulated gradients before continuing.
 
-To resume **only this current training run** later, from the project root:
+The following is the historical resume invocation. It will fail unless the exact checkpoint and manifests are restored and verified first:
 
 ```bash
 ./venv/bin/python phase4_stronger_anchor/train.py \
@@ -28,8 +30,7 @@ To resume **only this current training run** later, from the project root:
   --resume phase4_stronger_anchor/runs/final_indonesian_x4_two_epochs/interrupted_epoch_1_batch_000218
 ```
 
-This command has been documented but has **not** been executed. Do not restart
-`run_pipeline.py` unless evaluation and subsequent stages are authorized again.
+This command has **not** been executed. Do not restart `run_pipeline.py`; any restoration or new training requires a separate decision.
 
 Audit results are in `results/EXISTING_EVIDENCE.md`, `existing_evidence.csv`,
 and `existing_evidence.json`. Training, pipeline, recovery, and test logs are
@@ -37,8 +38,7 @@ preserved in `results/`. No new prediction cache was created because evaluation
 never began; existing Phase 1/2/3 caches remain intact. Their hash inventory is
 `results/EXISTING_PREDICTION_CACHE_SHA256SUMS.txt`.
 
-`PRESERVED_SHA256SUMS.txt` and `PRESERVATION_MANIFEST.json` cover the preserved
-Phase 4 code, configuration, audit, logs, and checkpoint files. The checkpoint
+`PRESERVED_SHA256SUMS.txt` and `PRESERVATION_MANIFEST.json` record the Phase 4 files checked at run time. The present audit found the referenced checkpoint directory absent. The checkpoint
 received structural read-only verification, including optimizer state count,
 scheduler position, batch cursor, sampler length, and accumulated gradients.
 No resumed-training or inference verification was performed after the stop.

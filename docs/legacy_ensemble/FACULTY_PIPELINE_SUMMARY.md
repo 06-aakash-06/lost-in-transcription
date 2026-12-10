@@ -3,7 +3,7 @@
 > **Historical Phase 0/legacy summary (2026-09-21).** This document describes
 > the earlier multi-model approach and its preprocessing experiments. The
 > selected final competition candidates are now documented in the root
-> [README](README.md) and `phase3_protected_fusion/PHASE3_REPORT.md`.
+> [README](../../README.md) and `../../phase3_protected_fusion/PHASE3_REPORT.md`.
 
 ## Two-minute summary
 
@@ -20,7 +20,7 @@ Our solution therefore combines:
 3. Language-aware routing.
 4. Word-level ensemble voting using the competition's WER rules.
 
-The final system is fully offline: models are bundled locally, no test clip is
+The historical submission package was designed to run offline with models in its archive. The named package/model assets are not available in the current checkout; no test clip is
 used to train another clip, and no network request is made during inference.
 
 ## 1. Data observations that determined the design

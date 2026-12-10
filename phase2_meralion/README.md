@@ -1,3 +1,5 @@
+> **Current availability audit (2026-12-10): historical implementation, model files missing.** The source and run notes remain, but `submission_src/models/meralion3_asr`, `phase2_meralion/models/`, and the referenced cached checkpoints are absent. Commands below require authorized data and restored model assets; they are not runnable from a fresh clone as written.
+
 # Phase 2: MERaLiON decoder LoRA
 
 Run from the repository root with the existing venv:

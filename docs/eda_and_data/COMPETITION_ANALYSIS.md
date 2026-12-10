@@ -1,3 +1,5 @@
+> **Historical design notes:** the packaged-inference statements below describe the intended competition archive and its then-available assets. The named archive/model assets are not present in the current audited checkout; see the root `MODEL_ARTIFACTS.md` for current availability.
+
 # Lost In Transcription — Indonesian–Javanese Track
 ## Complete Competition Analysis & Path to Maximum Accuracy
 

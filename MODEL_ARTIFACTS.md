@@ -1,24 +1,20 @@
-# Model and data artifact inventory
+# Model and Data Artifact Status
 
-Source code, training recipes, inference code, tests, license notices, and
-aggregate reports are tracked. Multi-gigabyte weights and submission archives
-are kept locally and are not committed to ordinary GitHub Git. Several shard
-files exceed GitHub's normal single-file limit, and archives are many gigabytes.
+This inventory reflects the workspace audit on 2026-12-10. “Historical report” means a past run record, not a claim that the named artifact is present now. Do not use report manifests or sidecars as proof that missing files are recoverable.
 
-| Local artifact | Origin / contents | Published status |
+| Artifact | Current availability | Notes |
 |---|---|---|
-| `submission_src/models/` | Legacy Qwen, MERaLiON, Whisper, and Buzz weights | Local only; original model cards and notices stay in the repository |
-| `phase1_whisper_anchor/models/` and `runs/` | Whisper base, merged checkpoint, and LoRA runs | Local only; public base checkpoint is documented in Phase 1 files |
-| `phase2_meralion/models/` and `runs/` | MERaLiON merged checkpoint and decoder LoRA runs | Local only; upstream public license is retained in `phase2_meralion/` |
-| `phase3_protected_fusion/models/` | Existing full-epoch Whisper third voter | Local only; adapter merge command and validation are in the Phase 3 report |
-| `artifacts/phase1_whisper_anchor_submission.zip` | Previously tested Phase 1 archive | Local only; SHA256 recorded in the Phase 1 report |
-| `artifacts/phase3_protected_fusion_submission.zip` | Candidate A, Whisper + MERaLiON | Local only; SHA256 recorded in the Phase 3 report |
-| `artifacts/phase3_three_model_submission.zip` | Candidate B, with full-epoch Whisper support | Local only; SHA256 recorded in the Phase 3 report |
+| Selected Large-v3 base and domain delta | Present locally, ignored by Git | `final_9h_attack/models/selected_large/`; base is about 3.09 GB and delta about 115 MB. Selected anchor is full-epoch, not model soup. Respect upstream license and redistribution terms. |
+| 0.75 Large-v3 soup adapter | Present locally, ignored by Git | `final_9h_attack/models/final_soup_0.75/`; comparison only, not selected. |
+| Turbo supporter weights | Not present at the historical phase paths | Some supporter prediction caches remain local. |
+| MERaLiON adapted weights | Not present at the historical phase paths | Some supporter prediction caches remain local; check model notices and upstream terms before any redistribution. |
+| Protected three-model competition package | Incomplete in current tree | Runtime source/reports exist; package `config.json` and several model assets are absent. |
+| Ratio-4 Turbo resume checkpoint | Missing | `phase4_stronger_anchor/RESUME.md` describes the 2026 interrupted state; the referenced run directory is absent. |
+| Large-v3 optimizer/training state | Missing | Historical verification JSON records hashes, but `overnight_attack/runs/` is absent. |
+| Competition audio, Jember data, transcripts | Local-only restricted assets | Excluded from the public current tree; permissions vary by source. |
+| Clip-level reference/prediction caches | Local-only ignored derivatives | Available for some OOF and Jember analyses; not included in a fresh clone. |
+| Named multi-gigabyte submission ZIPs | Missing from `artifacts/` | Existing manifests/sidecars refer to archives not present. Recovered orphan ZIPs do not match those recorded hashes and remain under neutral local names. |
+| V0 manuscript and presentations | Local archival copy | Contain corpus-derived excerpts/figure; not public current-tree artifacts after the maintenance change. |
+| V1 faculty-reviewed source bundle | Local-only | Supplied ZIP contained source/figure but no original PDF. Its local seven-page render is reconstructed; see private version records. |
 
-Competition audio, Jember corpus audio/transcripts, generated fold manifests,
-clip-level reference/prediction CSVs, and hidden submission data are excluded.
-The scripts expect the corresponding licensed/local data and checkpoints to be
-prepared before running training or rebuilding a full submission archive.
-
-Public upstream model IDs are recorded in the phase license files and model
-notices. Final adapted weights are not hosted by this repository.
+The root README gives an anchor-only demo command for a user who has independently restored permitted weights and audio. No script silently downloads confidential data or missing adapted weights.

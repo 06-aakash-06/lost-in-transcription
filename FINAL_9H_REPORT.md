@@ -1,6 +1,9 @@
 # Final nine-hour ASR report
 
-**READY TO SUBMIT: YES.** Recommended archive: `artifacts/FINAL_MAX_WER_REDUCTION_SUBMISSION.zip`.
+> **Current availability audit (2026-12-10): historical record, not a ready-to-run package.** The report and result logs remain as historical evidence. `overnight_attack/runs/` is absent; the saved optimizer/training states and named archives referenced below are not present in this checkout. The selected Large-v3 inference base and delta remain locally under `final_9h_attack/models/selected_large/`; Turbo/MERaLiON supporter weights are absent. Historical hashes and validation logs do not restore missing files.
+
+
+**Historical recommendation from 2026-10-02; not submission-ready from the current workspace.** The named archive is missing. See the current availability audit below.
 
 **Selected final system**
 
@@ -91,25 +94,25 @@ Selection prioritizes consistent gains on both conversations, model capacity, st
 
 **Final ZIP and validation**
 
-- Recommended: `artifacts/FINAL_MAX_WER_REDUCTION_SUBMISSION.zip`
+- Historical recommended name: `artifacts/FINAL_MAX_WER_REDUCTION_SUBMISSION.zip` (missing from the audited workspace)
 - SHA256: `93f3d6e026057830d2be8e1438dfa26425088392d62b426670bc88549e538ed8`
-- ZIP: 13,089,612,505 bytes (13.090 GB); bundled model assets: 13,098,426,152 bytes (13.098 GB).
-- Smoke: **PASS**; MPS end-to-end runs 51.3s, 49.8s.
-- Backup: `artifacts/FINAL_LARGEV3_STANDALONE_BACKUP.zip`
+- Historical run ZIP size: 13,089,612,505 bytes (13.090 GB); historical bundled asset size: 13,098,426,152 bytes (13.098 GB). The file is missing now.
+- Historical smoke record: **PASS**; MPS end-to-end runs 51.3s, 49.8s.
+- Historical backup name: `artifacts/FINAL_LARGEV3_STANDALONE_BACKUP.zip` (missing from the audited workspace)
 - SHA256: `b7c2929ecfe3add896269f4f58753ad1bbc63d402b63db1ae47cee380a8ed97c`
-- ZIP: 3,203,958,580 bytes (3.204 GB); bundled model assets: 3,208,279,250 bytes (3.208 GB).
-- Smoke: **PASS**; MPS end-to-end runs 20.6s, 21.0s.
+- Historical run ZIP size: 3,203,958,580 bytes (3.204 GB); historical bundled asset size: 3,208,279,250 bytes (3.208 GB). The file is missing now.
+- Historical smoke record: **PASS**; MPS end-to-end runs 20.6s, 21.0s.
 
-Both exact archives pass CRC/SHA and complete asset/shard-map checks. Exact model bytes are verified against archive entries; local hardlinks only save extraction disk space. Actual main.py runs with sockets blocked, empty HF caches, PEFT/sklearn unavailable, a 21.597875-second clip and a 37.6535-second clip. CSV schema, quoted filenames, row order, no NaNs/blanks, repeated byte-identical output, reordering independence, native long-form tail coverage and silent inference pass. CUDA-first selection, CSV rejection, memory retry, consensus invariants and phrase-guard tests pass.
+The earlier run report records CRC/SHA and asset/shard-map checks on both archives, plus offline entrypoint runs and runtime tests. Those validation results describe the archives at that time; the named ZIP files are not available for reinspection in the current workspace.
 
 **Expected A100 runtime:** approximately 60–100 minutes. The exact same two audio files are used in the old/new MPS benchmark: old inference 30.9/29.9 seconds; new summed model loading/decoding approximately 44–46 seconds. Scaling the user-verified old 31-minute A100 run gives approximately 46 minutes before a substantial safety margin. Sequential residency and CUDA batch 8 are retained. New A100 timing is not measured: CUDA is unavailable locally. Local component timings and hardware evidence are saved; the hard limit is 120 minutes. CPU fallback is implemented but not timed.
 
 Extra case check: the packaged single-clip loader and original PEFT model produce identical 52-word predictions on the cached repetition case; the original batch-4 cache had 174 loop words. Single-clip packaged inference produces nonrepeating speech, and a recorded-loop replay at the ASR boundary verifies the exact archived entrypoint applies the guard. OOF/OOD tables remain cached batched diagnostics; batch/backend numerical differences can alter recognition. The replay is an integration test, not a new ASR accuracy measurement.
 
-**Preservation:** all five pre-existing ZIPs retain their SHA256 hashes; all 627 overnight files and the Ratio-4 interrupted adapter/state are unchanged. Ratio-4 remains stopped at batch 218/2797. Its optimizer, scheduler and partial accumulated gradients remain at the saved resume path. The earlier provisional backup is preserved byte-for-byte under `artifacts/preserved_9h_builds/`. No working prior checkpoint or submission was overwritten.
+**Historical preservation record:** the original report says five prior ZIPs and 627 overnight files passed then-current hash checks and that Ratio-4 was stopped at batch 218/2797. The audit on 2026-12-10 found the named ZIPs and Ratio-4 checkpoint directory missing. Do not treat the old preservation result as current file availability.
 
-Ratio-4 resume checkpoint: `phase4_stronger_anchor/runs/final_indonesian_x4_two_epochs/interrupted_epoch_1_batch_000218`. Resume instructions: `phase4_stronger_anchor/RESUME.md`. No next Ratio-4 stage or evaluation was started.
+The historical Ratio-4 resume path is recorded in `phase4_stronger_anchor/RESUME.md`; the checkpoint is absent now and cannot be resumed from this checkout.
 
-Evidence, prediction caches, logs, portable source and archive inventories: `final_9h_attack/`. Final all-data optimizer/scheduler state remains under `overnight_attack/runs/final_large_v3/epoch_1_full/`. No new ASR architecture was trained, MERaLiON was not retrained, and no final competition submission was uploaded.
+Evidence, prediction caches, logs and portable source remain under `final_9h_attack/`. Historical logs point to final all-data optimizer/scheduler state under `overnight_attack/runs/final_large_v3/epoch_1_full/`, but that run directory is absent now. No new ASR architecture was trained, MERaLiON was not retrained, and no final competition submission was uploaded.
 
-**READY TO SUBMIT: YES.**
+**At the time of the historical archive validation, the package passed the reported submission checks. It is not submission-ready from the current workspace because the named ZIP and several model assets are missing.**

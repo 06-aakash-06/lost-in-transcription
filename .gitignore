@@ -2,7 +2,10 @@
 venv/
 .venv/
 __pycache__/
+**/__pycache__/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Datasets and generated artifacts
 indonesian_dev/
@@ -32,6 +35,14 @@ phase2_meralion/models/
 phase2_meralion/results/
 phase3_protected_fusion/models/
 phase3_protected_fusion/results/
+phase3_protected_fusion/runs/
+
+# Local model weights and optimizer/checkpoint binaries.
+*.safetensors
+*.ckpt
+*.pth
+*.pt
+*.onnx
 
 # Submission bundles are reproducible locally but too large for GitHub Git.
 artifacts/*.zip
@@ -56,3 +67,53 @@ artifacts/preserved_9h_builds/*.zip
 overnight_attack/PRESERVATION_MANIFEST.json
 overnight_attack/SHA256SUMS.txt
 artifacts/preserved_9h_builds/*.zip.sha256
+
+# This workspace contains private manuscripts, local audit records, and
+# recovery snapshots. Keep the entire directory out of the public repository.
+research_private/
+
+# Local credentials and machine-specific settings.
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Restricted competition samples and clip-level evidence. These files remain
+# local; aggregate scores and source code can be reviewed separately.
+samples/*.mp3
+samples/manifest.tsv
+docs/case_study/error_examples.json
+
+# Manuscript and presentation artifacts that contain transcript/prediction
+# excerpts or a data-derived figure. Keep the historical copies locally.
+output/pdf/Indonesian_Javanese_ASR_IEEE_Paper.pdf
+output/pdf/Indonesian_Javanese_ASR_IEEE_Paper.tex
+output/pdf/LOST_IN_TRANSCRIPTION_PRESENTATION.pdf
+output/pdf/LOST_IN_TRANSCRIPTION_PRESENTATION.tex
+output/pdf/LOST_IN_TRANSCRIPTION_PRESENTATION_REVISED.pdf
+output/pdf/LOST_IN_TRANSCRIPTION_PRESENTATION_REVISED.tex
+output/pdf/paper_assets/jember_sample_spectrogram.png
+
+# Local checkpoints, fold predictions, caches, and training recovery states.
+final_9h_attack/models/
+final_9h_attack/results/
+overnight_attack/runs/
+overnight_attack/results/
+phase4_stronger_anchor/runs/
+phase1_whisper_anchor/data/
+phase1_whisper_anchor/models/
+phase1_whisper_anchor/results/
+phase2_meralion/cache/
+phase2_meralion/models/
+phase2_meralion/results/
+phase3_protected_fusion/models/
+phase3_protected_fusion/results/
+
+# Common machine-local temporary files.
+*.tmp
+*.swp
+*.swo

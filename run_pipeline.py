@@ -4,13 +4,13 @@ Unified End-to-End Research Pipeline Orchestrator.
 Domain Adaptation and Conservative Hypothesis Consensus for Indonesian-Javanese ASR.
 
 Usage:
-    python run_pipeline.py --stage smoke         # 30s self-test on bundled sample clips
+    python run_pipeline.py --stage smoke         # source import check only; no audio/model inference
     python run_pipeline.py --stage audit         # Audit datasets and report data health
     python run_pipeline.py --stage preprocess    # Run preprocessing and generate disjoint folds
     python run_pipeline.py --stage evaluate      # Run out-of-fold model evaluation
     python run_pipeline.py --stage consensus     # Run conservative hypothesis consensus
     python run_pipeline.py --stage significance  # Compute Wilcoxon tests & bootstrap 95% CIs
-    python run_pipeline.py --stage all           # Execute end-to-end workflow
+    python run_pipeline.py --stage all           # disabled; choose a stage after checking required local assets
 """
 
 from __future__ import annotations
@@ -32,16 +32,19 @@ def print_banner(title: str):
 
 
 def stage_smoke() -> int:
-    """Run quick end-to-end dry run on sample clips to verify environment and model execution."""
-    print_banner("Smoke Test (End-to-End Dry Run)")
-    cmd = [sys.executable, str(ROOT / "demo.py"), "--all-samples"]
-    print("Running demo on bundled samples...")
-    res = subprocess.run(cmd)
-    if res.returncode == 0:
-        print("\n✅ Smoke test passed successfully! Core models and runtime are operational.\n")
-    else:
-        print("\n❌ Smoke test failed. Please check error output above.\n")
-    return res.returncode
+    """Check source imports without claiming model or data inference works."""
+    print_banner("Source Import Check (No Inference)")
+    try:
+        from final_9h_attack.runtime.audio import load_audio  # noqa: F401
+        from final_9h_attack.runtime.whisper import Whisper  # noqa: F401
+        from final_9h_attack.runtime.repetition_guard import guard  # noqa: F401
+    except Exception as exc:
+        print(f"❌ Runtime source import failed: {type(exc).__name__}: {exc}")
+        return 1
+    print("✅ Runtime source imports succeeded.")
+    print("No audio was bundled or processed, and no model weights were loaded.")
+    print("For local anchor inference, use demo.py with an explicit authorized --audio and --model path.")
+    return 0
 
 
 def stage_audit() -> int:
@@ -56,7 +59,7 @@ def stage_audit() -> int:
     samples_ok = samples_dir.exists() and (samples_dir / "manifest.tsv").exists()
 
     print(f"📂 Status of Data Directories:")
-    print(f"   • Bundled Sample Clips (samples/):           {'✅ Ready' if samples_ok else '❌ Missing'}")
+    print(f"   • Local sample assets (not distributed):     {'✅ Available locally' if samples_ok else 'ℹ️ Not included in fresh clone'}")
     print(f"   • Competition Dev Set (indonesian_dev/):      {'✅ Ready' if dev_ok else '⚠️ Not Present (Local Only)'}")
     print(f"   • Supplementary Corpus (Jember Corpus/):     {'✅ Ready' if jember_ok else '⚠️ Not Present (Local Only)'}")
 
@@ -77,8 +80,8 @@ def stage_audit() -> int:
     if not dev_ok or not jember_ok:
         print("\n💡 NOTE FOR EXTERNAL COLLABORATORS / FACULTY:")
         print("   The complete raw training corpora (~10GB) are excluded from Git to prevent repository bloat.")
-        print("   • To run the quick demo and test the model immediately: run `python run_pipeline.py --stage smoke`.")
-        print("   • To acquire full datasets, see docs/eda_and_data/DATA_ACQUISITION.md or MODEL_ARTIFACTS.md.")
+        print("   • No sample audio or adapted model weights are included in a fresh clone.")
+        print("   • Review authorized data access notes in docs/eda_and_data/COMPETITION_ANALYSIS.md and current assets in MODEL_ARTIFACTS.md.")
 
     return 0
 
@@ -111,70 +114,51 @@ def stage_preprocess() -> int:
 
 
 def stage_evaluate(manifest: str | None = None) -> int:
-    """Evaluate Whisper model on conversation-disjoint validation sets."""
-    print_banner("Model Evaluation on Conversation-Disjoint Folds")
+    """Run the optional standalone Large-v3 anchor evaluator on an explicit local manifest."""
+    print_banner("Optional Local Large-v3 Anchor Evaluation")
     model_path = ROOT / "final_9h_attack/models/selected_large"
     if not model_path.exists():
         print(f"❌ Model weights not found at: {model_path}")
-        print("Please ensure model weights are downloaded. See MODEL_ARTIFACTS.md.")
+        print("The repository does not download or include private adapted weights. See MODEL_ARTIFACTS.md.")
         return 1
-
-    target_manifest = Path(manifest) if manifest else ROOT / "samples/manifest.tsv"
-    if not target_manifest.exists():
-        target_manifest = ROOT / "phase1_whisper_anchor/data/fold_A_valid.tsv"
-
-    print(f"Evaluating Model:    {model_path.name}")
-    print(f"Target Manifest:     {target_manifest}")
-
-    df = pd.read_csv(target_manifest, sep="\t")
-    print(f"Total Clips in Set:  {len(df)}")
-
-    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-    print(f"Inference Device:    {device.upper()}")
-
-    # Use demo evaluator on the target manifest
-    cmd = [sys.executable, str(ROOT / "demo.py"), "--all-samples"]
+    if not manifest:
+        print("Provide --manifest with a local, authorized TSV containing clip_id, path, and text columns.")
+        return 2
+    target_manifest = Path(manifest).expanduser().resolve()
+    if not target_manifest.is_file():
+        print(f"❌ Manifest not found: {target_manifest}")
+        return 1
+    config = ROOT / "final_9h_attack/configs/standalone_backup.json"
+    output = ROOT / "final_9h_attack/results/manual_anchor_evaluation.json"
+    cmd = [sys.executable, str(ROOT / "final_9h_attack/evaluate_model.py"),
+           "--model", str(model_path), "--config", str(config),
+           "--manifest", str(target_manifest), "--output", str(output)]
+    print("This runs local anchor inference and writes clip-level predictions locally.")
+    print(f"Output: {output}")
     return subprocess.run(cmd).returncode
 
 
 def stage_consensus() -> int:
-    """Run Conservative Hypothesis Consensus evaluation."""
-    print_banner("Conservative Hypothesis Consensus")
-    print("Evaluating Conservative Consensus vs Standalone Anchor...")
-    cmd = [sys.executable, str(ROOT / "scripts/evaluate_significance.py"), "--bootstrap-rounds", "100"]
+    """Replay saved local hypotheses; does not run inference or statistical tests."""
+    print_banner("Cached Hypothesis Consensus Comparison")
+    print("Requires local ignored prediction caches and licensed reference data.")
+    cmd = [sys.executable, str(ROOT / "final_9h_attack/compare_fusion.py"), "--coefficient", "1.0"]
     return subprocess.run(cmd).returncode
 
 
 def stage_significance() -> int:
-    """Run comprehensive statistical significance and bootstrap CI testing."""
-    print_banner("Statistical Significance & Publication Metrics")
+    """Run historical clip-wise diagnostics; not conversation-clustered inference."""
+    print_banner("Exploratory Clip-wise Statistical Diagnostic")
+    print("This is not conversation-clustered or selection-aware evidence; review before publication.")
     cmd = [sys.executable, str(ROOT / "scripts/evaluate_significance.py"), "--bootstrap-rounds", "1000"]
     return subprocess.run(cmd).returncode
 
 
 def stage_all() -> int:
-    """Run all pipeline stages sequentially."""
-    print("\n" + "=" * 65)
-    print("🌟 RUNNING COMPLETE RESEARCH PIPELINE END-TO-END")
-    print("=" * 65)
-
-    stages = [
-        ("1. Smoke Test", stage_smoke),
-        ("2. Data Audit", stage_audit),
-        ("3. Statistical Significance", stage_significance),
-    ]
-
-    for name, stage_fn in stages:
-        print(f"\n▶️ Starting: {name}")
-        ret = stage_fn()
-        if ret != 0:
-            print(f"❌ Pipeline failed at stage: {name}")
-            return ret
-
-    print("\n" + "=" * 65)
-    print("🎉 FULL PIPELINE COMPLETED SUCCESSFULLY!")
-    print("=" * 65 + "\n")
-    return 0
+    """Refuse implicit multi-stage runs with data and compute side effects."""
+    print("The former 'all' stage implied a self-contained pipeline but does not match current asset availability.")
+    print("Run explicit stages only after reviewing their local data, model, and output requirements.")
+    return 2
 
 
 def main():
@@ -184,8 +168,8 @@ def main():
     parser.add_argument(
         "--stage",
         choices=["smoke", "audit", "preprocess", "evaluate", "consensus", "significance", "all"],
-        default="smoke",
-        help="Pipeline stage to execute (default: smoke)",
+        default="audit",
+        help="Pipeline stage to execute (default: audit)",
     )
     parser.add_argument(
         "--manifest",

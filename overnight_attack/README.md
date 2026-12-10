@@ -1,3 +1,5 @@
+> **Current availability audit (2026-12-10): historical run tooling, not resume-ready.** The source, configs and result logs remain, but `overnight_attack/runs/` and its optimizer/sampler/RNG states are absent. The selected Large-v3 model assets are held separately under ignored `final_9h_attack/models/selected_large/`. Supporter weights and named submission ZIPs are missing. Do not use historical resume commands unless exact files are restored and verified.
+
 # Unattended model work
 
 Public `openai/whisper-large-v3` Transformers weights are pinned and hash-verified.
@@ -23,11 +25,11 @@ packaging occurs here.
 
 Every trainer saves optimizer/scheduler/sampler/RNG state every 256 batches
 and at half/full checkpoints. SIGTERM/SIGINT request a completed-microbatch
-checkpoint, including any accumulated gradients. Old submissions, merged
-checkpoints, prediction files, and the preserved batch218 checkpoint are
-never overwritten.
+checkpoint, including any accumulated gradients. The historical run controller was designed not to overwrite prior submissions
+or checkpoints. The current workspace audit found the run/checkpoint directories
+missing; see the availability notice above.
 
-Final all-data checkpoints must not be scored as competition OOF. Their
+Final all-data checkpoints must not be scored as competition OOF. The checkpoint directories described in the historical report are absent in the current workspace. Their
 permitted local labelled diagnostic is the session-disjoint Jember holdout.
 Oracle results use references only as analysis lower bounds. Model/candidate
 selection code never uses references during decoding, confidence extraction,

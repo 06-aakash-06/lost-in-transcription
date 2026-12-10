@@ -1,3 +1,5 @@
+> **Current availability audit (2026-12-10): the named checkpoint is absent.** `overnight_attack/runs/final_large_v3/` does not exist in the audited workspace. This command is a historical recipe only and cannot resume without the exact checkpoint and verified training state.
+
 # Resume final Large-v3 training
 
 Run from this existing checkout, preserving the cached base and saved run configuration:
@@ -20,5 +22,5 @@ Wait for the current controller and training worker to exit before running this
 command. Current job status is in `results/overnight_state.json`; evidence and
 checkpoint paths are in `OVERNIGHT_REPORT.md`.
 
-The previous Ratio-4 Turbo run has its own preserved resume guide at
+The historical Ratio-4 Turbo run record is at
 `../phase4_stronger_anchor/RESUME.md`.
