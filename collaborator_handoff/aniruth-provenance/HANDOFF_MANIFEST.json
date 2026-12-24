@@ -1,0 +1,58 @@
+{
+  "files": {
+    "ANIRUTH_HANDOFF_README.md": {
+      "bytes": 1722,
+      "sha256": "46f3b706f82c892083073c4827bd89b008ec00d5d9102a2e28652089934f7933"
+    },
+    "ANTIGRAVITY_EXECUTION_PROMPT.md": {
+      "bytes": 1024,
+      "sha256": "3121741cc4c7455e5766ad1e82a2cc5c2f66e19e52ea524dec14debeeefa02af"
+    },
+    "COLLABORATOR_PERMISSION_MATRIX.md": {
+      "bytes": 1954,
+      "sha256": "ec34417988e11e8d8969f86f6a3ae0ff31bd854a41deb472b3c8aa8e9e1799cf"
+    },
+    "DATASET_ACCESS_AND_VERIFICATION.md": {
+      "bytes": 2244,
+      "sha256": "9efef3fe3d28d6b06d169c55352e6cbb711436adbcdbfe287830261105467a99"
+    },
+    "EXPECTED_AGGREGATE_RESULTS.md": {
+      "bytes": 1253,
+      "sha256": "347cdda4da5873787679662422346868ad37e7f1270d82e53cd49255f0c9590a"
+    },
+    "HUMAN_ANNOTATION_INSTRUCTIONS.md": {
+      "bytes": 2774,
+      "sha256": "701fe404d69d06d559856444f8606f52fe3feddf716b1c536fe852cd9fea5e97"
+    },
+    "REFERENCE_PROVENANCE_AUDIT_PROTOCOL.md": {
+      "bytes": 2684,
+      "sha256": "97c2941edc0e0e3edb1186c2f7c4049219b13925d35a64f65f179a36bcfbfe52"
+    },
+    "REPRODUCTION_COMMANDS.md": {
+      "bytes": 2325,
+      "sha256": "2822b4031e57118f07d2359e0076debecd777e1940f6d5eeac8f4a39d9eaf2a4"
+    },
+    "requirements.txt": {
+      "bytes": 18,
+      "sha256": "29003847e0215e7c016f14357fda2d9d4051cb7a35ba3ea69568bc985ab85d5a"
+    },
+    "test_verify_lumajang.py": {
+      "bytes": 4012,
+      "sha256": "65fe76579b4ae538d157daecf182b8792d573525725c7f65b70dbe899f1be0cc"
+    },
+    "verify_lumajang.py": {
+      "bytes": 10442,
+      "sha256": "ab120e3b0c91d4563aaad1d4c174a72613e8b5d5afafe78245ac66c565f4950d"
+    },
+    "verify_manifest.py": {
+      "bytes": 895,
+      "sha256": "2c2d80cd7dd22d61d2d7a7ba042130392a4e718f1a2e8052acffbbc8162fd2a2"
+    }
+  },
+  "public_release_permission": "UNRESOLVED",
+  "release_permission": "PRIVATE_REPOSITORY_COLLABORATION_ONLY",
+  "schema_version": 1,
+  "scope": "Locally authored code, synthetic tests and data-free documentation",
+  "self_hash_excluded": true,
+  "third_party_ai_data_upload": "NOT_AUTHORIZED"
+}
