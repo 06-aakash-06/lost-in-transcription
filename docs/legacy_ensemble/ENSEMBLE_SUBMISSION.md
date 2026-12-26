@@ -1,6 +1,8 @@
 # Submission ensemble
 
-The current submission is an offline, transcript-level ensemble for the
+> **Historical record (2026-09-18, superseded).** This document describes the earliest weighted-medoid legacy ensemble (`faster-whisper-large-v3` CTranslate2 + `Qwen3-ASR-1.7B` + `XLS-R`), not the later adapted Turbo/MERaLiON competition system or the Whisper Large-v3 research pipeline. See the root [README](../../README.md) and [MODEL_ARTIFACTS.md](../../MODEL_ARTIFACTS.md) for current status.
+
+The historical submission described here was an offline, transcript-level ensemble for the
 Indonesian-Javanese track. Each test clip is decoded independently by three
 local models and the selected transcript is the weighted medoid under the
 competition scorer's exact token normalization.

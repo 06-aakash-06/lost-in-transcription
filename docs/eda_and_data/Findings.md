@@ -1,5 +1,7 @@
 # Findings — Deep EDA Audit, Jember + Official Dev Set
 
+> **Version reconciliation:** this deep EDA audit reflects the initial `Main2.ipynb` / `processed/v1` inspection (e.g., `17,473` target dev words, `10.01 h` decoded Jember audio, `2.56 h` dev audio). All Phase 1–4 and Large-v3 experiments use the hardened `processed/v2` snapshot (`17,485` dev words, `1,471` retained / `1,309` train / `162` holdout Jember chunks, `~9.97 h` Jember, `~2.54 h` dev). See [IMPLEMENTATION.md](IMPLEMENTATION.md).
+
 **Scope.** This document extends `COMPETITION_ANALYSIS.md` (written from `Main1.ipynb`, Parts 1–2).
 It does **not** repeat Main1's findings; it records what a second, deeper audit pass measured that
 Main1 did not. Where this document restates a Main1 number it is because the audit *changed* it.

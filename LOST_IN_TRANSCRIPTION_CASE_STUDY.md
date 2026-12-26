@@ -29,7 +29,7 @@ Further Large-v3 adaptation produced a stronger local research candidate at **0.
 9. [Pivot to a Whisper Turbo anchor](#9-pivot-to-a-whisper-turbo-anchor)
 10. [Adapting MERaLiON for complementarity](#10-adapting-meralion-for-complementarity)
 11. [Protected fusion and the submitted solution](#11-protected-fusion-and-the-submitted-solution)
-12. [Error examples](#12-error-examples)
+12. [Error analysis evidence](#12-error-analysis-evidence)
 13. [Large-v3 follow-on research](#13-large-v3-follow-on-research)
 14. [Runtime, packaging and verification](#14-runtime-packaging-and-verification)
 15. [Reproducibility and artifact map](#15-reproducibility-and-artifact-map)

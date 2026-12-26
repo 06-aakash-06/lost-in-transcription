@@ -1,9 +1,9 @@
 # Lost in Transcription: Preprocessing and ASR Pipeline
 
 > **Historical Phase 0/legacy summary (2026-09-21).** This document describes
-> the earlier multi-model approach and its preprocessing experiments. The
-> selected final competition candidates are now documented in the root
-> [README](../../README.md) and `../../phase3_protected_fusion/PHASE3_REPORT.md`.
+> the earlier multi-model approach, its `processed/v1` counts (`1,472` pre-gate / `~1,470` usable chunks), and its `0.2053` local proxy. The
+> later adapted competition system (`phase3_protected_fusion/FINAL_CONSERVATIVE_REPORT.md`) and Large-v3 research study (`FINAL_9H_REPORT.md`) use `processed/v2` (`1,471` retained / `1,309` train / `162` holdout chunks; `17,485` target words). See the root
+> [README](../../README.md).
 
 ## Two-minute summary
 

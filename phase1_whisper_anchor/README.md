@@ -1,5 +1,7 @@
 # Phase 1 Whisper anchor
 
+> **Current availability audit (2026-12-10): historical implementation; data, weights, and archive absent.** Source, configs, and tests remain, but `data/`, `models/`, `runs/`, `results/`, and `artifacts/phase1_whisper_anchor_submission.zip` are absent in a fresh clone. Commands below require authorized data and locally restored assets; see [MODEL_ARTIFACTS.md](../MODEL_ARTIFACTS.md).
+
 Independent single-model Whisper large-v3-turbo + r32 LoRA pipeline. Existing ensemble files remain untouched.
 
 ## Data and evaluation

@@ -1,4 +1,6 @@
 > **Historical design notes:** the packaged-inference statements below describe the intended competition archive and its then-available assets. The named archive/model assets are not present in the current audited checkout; see the root `MODEL_ARTIFACTS.md` for current availability.
+>
+> **Version reconciliation:** numeric counts in this early EDA snapshot (e.g., `17,473` dev words, `10.03 h` Jember header duration, `2.56 h` dev duration) reflect the initial `Main1.ipynb` inspection. All Phase 1–4 and Large-v3 experiments use the hardened `processed/v2` snapshot (`17,485` dev words, `1,471` retained / `1,309` train / `162` holdout Jember chunks, `~9.97 h` Jember, `~2.54 h` dev). See `docs/eda_and_data/IMPLEMENTATION.md`.
 
 # Lost In Transcription — Indonesian–Javanese Track
 ## Complete Competition Analysis & Path to Maximum Accuracy

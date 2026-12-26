@@ -5,7 +5,9 @@
   "fold_A": 0.1993682245674492,
   "fold_B": 0.17266591676040494,
   "aggregate": 0.193937660852159,
-  "ready_to_submit": true,
+  "ready_to_submit": false,
+  "historical_ready_to_submit": true,
+  "current_availability": "MISSING — per 2026-12-10 availability audit in MODEL_ARTIFACTS.md and FINAL_9H_REPORT.md, named ZIPs and Turbo/MERaLiON supporter weights are absent from this checkout.",
   "written_at_unix": 1790965343.798574,
   "new_a100_measured": false,
   "report": "FINAL_9H_REPORT.md"
